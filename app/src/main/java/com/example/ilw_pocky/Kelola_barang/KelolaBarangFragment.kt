@@ -1,5 +1,6 @@
 package com.example.ilw_pocky.kelola_barang
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,54 +10,23 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.example.ilw_pocky.R
+import com.example.ilw_pocky.data.api.SupabaseApiClient
+import com.example.ilw_pocky.data.model.BarangModel
 import com.example.ilw_pocky.databinding.FragmentKelolaBarangBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayoutMediator
+import kotlinx.coroutines.launch
 
 class KelolaBarangFragment : Fragment() {
 
     private var _binding: FragmentKelolaBarangBinding? = null
     private val binding get() = _binding!!
 
-    // Data statis disesuaikan dengan tampilan website Palmventory
-    private val daftarBarang = listOf(
-        BarangModel(
-            sku = "BRG04",
-            nama = "Pupuk NPK",
-            kategori = "PUPUK",
-            stok = 268,
-            lokasi = "Blok A (Lemari Kunci Depan)",
-            keterangan = "-",
-            imageUrl = "https://picsum.photos/seed/pupuk1/200/200"
-        ),
-        BarangModel(
-            sku = "BRG05",
-            nama = "Palu",
-            kategori = "ALAT KERJA",
-            stok = 2037,
-            lokasi = "Blok C (Rak Besi Heavy-Duty)",
-            keterangan = "-",
-            imageUrl = "https://picsum.photos/seed/palu1/200/200"
-        ),
-        BarangModel(
-            sku = "BRG03",
-            nama = "Cangkul",
-            kategori = "ALAT KERJA",
-            stok = 51,
-            lokasi = "Blok A (Lemari Kunci Depan)",
-            keterangan = "ini untuk disimpan aja",
-            imageUrl = "https://picsum.photos/seed/cangkul1/200/200"
-        ),
-        BarangModel(
-            sku = "BRG02",
-            nama = "Pupuk",
-            kategori = "PUPUK",
-            stok = 32,
-            lokasi = "Blok A (Lemari Kunci Depan)",
-            keterangan = "Barangnya berat, hati-hati",
-            imageUrl = "https://picsum.photos/seed/pupuk2/200/200"
-        )
-    )
+    // Data barang diambil dari tabel "barang" di Supabase
+    private val daftarBarang = mutableListOf<BarangModel>()
 
     private var currentQuery: String = ""
 
@@ -77,10 +47,85 @@ class KelolaBarangFragment : Fragment() {
 
         setupTabsAndViewPager()
         setupSearch()
-        setupStatistikDanBadge()
 
+        // Tombol Tambah -> buka form tambah barang (CREATE)
         binding.btnTambahBarang.setOnClickListener {
-            Toast.makeText(requireContext(), "Tombol Tambah Barang diklik", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(requireContext(), BarangFormActivity::class.java))
+        }
+    }
+
+    // Dipanggil setiap halaman tampil lagi
+    override fun onResume() {
+        super.onResume()
+        loadBarang()
+    }
+
+    // READ: ambil semua data barang dari Supabase
+    private fun loadBarang() {
+        lifecycleScope.launch {
+            try {
+                // Memanggil SERVICE getBarang
+                val data = SupabaseApiClient.apiService.getBarang("id_sku.asc")
+                daftarBarang.clear()
+                daftarBarang.addAll(data)
+
+                if (_binding == null) return@launch
+                setupStatistikDanBadge()
+                notifyAllTabs()
+            } catch (e: Exception) {
+                context?.let { Toast.makeText(it, "Gagal memuat data barang", Toast.LENGTH_SHORT).show() }
+            }
+        }
+    }
+
+    // UPDATE: buka form dengan membawa data barang yang dipilih (Intent putExtra)
+    fun bukaFormEdit(barang: BarangModel) {
+        val intent = Intent(requireContext(), BarangFormActivity::class.java)
+        intent.putExtra("EXTRA_MODE", "EDIT")
+        intent.putExtra("EXTRA_SKU", barang.id_sku)
+        intent.putExtra("EXTRA_NAMA", barang.nama_barang)
+        intent.putExtra("EXTRA_KATEGORI", barang.kategori)
+        intent.putExtra("EXTRA_STOK", barang.stok)
+        intent.putExtra("EXTRA_LOKASI", barang.lokasi_penyimpanan)
+        intent.putExtra("EXTRA_KETERANGAN", barang.keterangan ?: "")
+        intent.putExtra("EXTRA_IMAGE", barang.image_url ?: "")
+        startActivity(intent)
+    }
+
+    // DELETE: konfirmasi dulu sebelum menghapus
+    fun konfirmasiHapus(barang: BarangModel) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Hapus Barang")
+            .setMessage(
+                "Yakin ingin menghapus ${barang.nama_barang} (${barang.id_sku})?\n\n" +
+                        "Riwayat laporan barang ini juga akan ikut terhapus."
+            )
+            .setPositiveButton("Ya") { dialog, _ ->
+                hapusBarang(barang)
+                dialog.dismiss()
+            }
+            .setNegativeButton("Batal") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .show()
+    }
+
+    private fun hapusBarang(barang: BarangModel) {
+        lifecycleScope.launch {
+            try {
+                // Memanggil SERVICE hapusBarang
+                val response = SupabaseApiClient.apiService.hapusBarang("eq.${barang.id_sku}")
+                if (response.isSuccessful) {
+                    _binding?.let {
+                        Snackbar.make(it.root, "${barang.nama_barang} berhasil dihapus", Snackbar.LENGTH_SHORT).show()
+                    }
+                    loadBarang()
+                } else {
+                    context?.let { Toast.makeText(it, "Gagal menghapus barang", Toast.LENGTH_SHORT).show() }
+                }
+            } catch (e: Exception) {
+                context?.let { Toast.makeText(it, "Gagal terhubung ke server", Toast.LENGTH_SHORT).show() }
+            }
         }
     }
 
@@ -128,8 +173,8 @@ class KelolaBarangFragment : Fragment() {
             val matchKategori = kategoriFilter == "SEMUA" ||
                     item.kategori.equals(kategoriFilter, ignoreCase = true)
             val matchSearch = keyword.isEmpty() ||
-                    item.nama.lowercase().contains(keyword) ||
-                    item.sku.lowercase().contains(keyword)
+                    item.nama_barang.lowercase().contains(keyword) ||
+                    item.id_sku.lowercase().contains(keyword)
             matchKategori && matchSearch
         }
     }

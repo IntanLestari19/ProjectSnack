@@ -74,15 +74,44 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Tombol Tambah Pengguna (CREATE) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTambahPengguna"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="12dp"
+            android:backgroundTint="@color/logo_biru_tua"
+            android:fontFamily="@font/poppins_semibold"
+            android:text="+ Tambah Pengguna"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            app:cornerRadius="14dp" />
+
         <ListView
             android:id="@+id/listViewPengguna"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:clipToPadding="false"
             android:divider="@null"
             android:dividerHeight="0dp"
             android:paddingBottom="16dp"
             android:scrollbars="none" />
+
+        <!-- Tampil otomatis jika daftar pengguna kosong (ListView.emptyView) -->
+        <TextView
+            android:id="@+id/tvPenggunaKosong"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center_horizontal"
+            android:paddingTop="40dp"
+            android:text="Belum ada data pengguna"
+            android:textColor="@color/text_gray"
+            android:textSize="13sp"
+            android:visibility="gone" />
 
     </LinearLayout>
 

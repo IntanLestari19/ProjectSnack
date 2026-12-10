@@ -63,6 +63,16 @@
             android:name=".Home.info.InfoPalmventoryActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Form tambah/edit barang (CRUD Kelola Barang) -->
+        <activity
+            android:name=".kelola_barang.BarangFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- Form tambah/edit pengguna (CRUD Manajemen Pengguna) -->
+        <activity
+            android:name=".manajemen_pengguna.PenggunaFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

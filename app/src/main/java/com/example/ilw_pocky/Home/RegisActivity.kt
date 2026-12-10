@@ -4,9 +4,13 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.example.ilw_pocky.R
+import com.example.ilw_pocky.data.api.SupabaseApiClient
+import com.example.ilw_pocky.data.model.UserModel
 import com.example.ilw_pocky.databinding.ActivityRegisBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 
 class RegisActivity : AppCompatActivity() {
 
@@ -40,53 +44,24 @@ class RegisActivity : AppCompatActivity() {
             val username = binding.etUsername.text.toString().trim()
             val password = binding.etPassword.text.toString().trim()
 
-            // Validasi Soal 2
+            // Validasi input
             when {
                 nama.isEmpty() || email.isEmpty() || username.isEmpty() || password.isEmpty() -> {
-                    MaterialAlertDialogBuilder(this)
-                        .setTitle("Validasi Gagal")
-                        .setMessage("Semua field wajib diisi!")
-                        .setPositiveButton("OK", null)
-                        .show()
+                    tampilkanPesan("Validasi Gagal", "Semua field wajib diisi!")
                 }
                 username.contains(" ") -> {
-                    MaterialAlertDialogBuilder(this)
-                        .setTitle("Validasi Gagal")
-                        .setMessage("Username tidak boleh mengandung spasi!")
-                        .setPositiveButton("OK", null)
-                        .show()
+                    tampilkanPesan("Validasi Gagal", "Username tidak boleh mengandung spasi!")
                 }
                 password.length < 6 -> {
-                    MaterialAlertDialogBuilder(this)
-                        .setTitle("Validasi Gagal")
-                        .setMessage("Password minimal 6 karakter!")
-                        .setPositiveButton("OK", null)
-                        .show()
+                    tampilkanPesan("Validasi Gagal", "Password minimal 6 karakter!")
                 }
                 else -> {
-                    // Simpan seluruh data registrasi ke SharedPreferences
-                    val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
-                    val editor = sharedPref.edit()
-                    editor.putString("reg_nama", nama)
-                    editor.putString("reg_email", email)
-                    editor.putString("reg_username", username)
-                    editor.putString("reg_password", password)
-                    editor.apply()
-
-                    // Tampilkan informasi "Registrasi Berhasil"
-                    MaterialAlertDialogBuilder(this)
-                        .setTitle("Informasi")
-                        .setMessage("Registrasi Berhasil")
-                        .setPositiveButton("OK") { _, _ ->
-                            val intent = Intent(this, LoginActivity::class.java)
-                            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
-                            startActivity(intent)
-                            finish()
-                        }
-                        .show()
+                    // Data valid -> simpan ke tabel users di Supabase
+                    registerAkun(nama, email, username, password)
                 }
             }
         }
+
         // 3. Tombol / Teks Masuk Ditekan -> Kembali ke Halaman Login
         binding.tvToLogin.setOnClickListener {
             val intent = Intent(this, LoginActivity::class.java)
@@ -94,6 +69,67 @@ class RegisActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+    }
+
+    // Proses register ke Supabase menggunakan Coroutine (Pertemuan 12)
+    private fun registerAkun(nama: String, email: String, username: String, password: String) {
+        binding.btnRegis.isEnabled = false
+
+        lifecycleScope.launch {
+            try {
+                // Memanggil SERVICE cekUsername -> pastikan username belum dipakai
+                val userSama = SupabaseApiClient.apiService.cekUsername("eq.$username")
+                if (userSama.isNotEmpty()) {
+                    tampilkanPesan("Registrasi Gagal", "Username sudah digunakan, silakan pakai username lain.")
+                    return@launch
+                }
+
+                // Memanggil SERVICE cekEmail -> pastikan email belum dipakai
+                val emailSama = SupabaseApiClient.apiService.cekEmail("eq.$email")
+                if (emailSama.isNotEmpty()) {
+                    tampilkanPesan("Registrasi Gagal", "Email sudah terdaftar, silakan login.")
+                    return@launch
+                }
+
+                // Memanggil SERVICE register -> insert akun baru ke tabel users
+                // (kolom role tidak dikirim, otomatis terisi "pemilik_kebun")
+                val userBaru = UserModel(
+                    nama_lengkap = nama,
+                    email = email,
+                    username = username,
+                    password = password
+                )
+                SupabaseApiClient.apiService.register(userBaru)
+
+                // Tampilkan informasi "Registrasi Berhasil" lalu ke halaman Login
+                MaterialAlertDialogBuilder(this@RegisActivity)
+                    .setTitle("Informasi")
+                    .setMessage("Registrasi Berhasil, silakan login.")
+                    .setCancelable(false)
+                    .setPositiveButton("OK") { _, _ ->
+                        val intent = Intent(this@RegisActivity, LoginActivity::class.java)
+                        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
+                        startActivity(intent)
+                        finish()
+                    }
+                    .show()
+            } catch (e: Exception) {
+                tampilkanPesan(
+                    "Registrasi Gagal",
+                    "Tidak dapat terhubung ke server. Periksa koneksi internet.\n(${e.message})"
+                )
+            } finally {
+                binding.btnRegis.isEnabled = true
+            }
+        }
+    }
+
+    private fun tampilkanPesan(judul: String, pesan: String) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(judul)
+            .setMessage(pesan)
+            .setPositiveButton("OK", null)
+            .show()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lingkaran latar avatar inisial pengguna (warnanya diatur dari adapter sesuai role) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/logo_biru_tua" />
+</shape>

@@ -43,7 +43,16 @@ class TabBarangFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        adapter = BarangAdapter(emptyList())
+        // Aksi Edit & Hapus dikerjakan oleh KelolaBarangFragment (fragment induk)
+        adapter = BarangAdapter(
+            listBarang = emptyList(),
+            onEditClick = { barang ->
+                (parentFragment as? KelolaBarangFragment)?.bukaFormEdit(barang)
+            },
+            onHapusClick = { barang ->
+                (parentFragment as? KelolaBarangFragment)?.konfirmasiHapus(barang)
+            }
+        )
         binding.rvBarang.layoutManager = LinearLayoutManager(requireContext())
         binding.rvBarang.adapter = adapter
 

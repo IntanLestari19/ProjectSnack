@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tampilan 1 baris data laporan (dipakai oleh LaporanAdapter) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <!-- Baris 1: Nama Barang + Aksi (+masuk / -keluar) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvNamaLaporan"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/poppins_semibold"
+                android:text="Pupuk NPK"
+                android:textColor="@color/text_black"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvAksiLaporan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_icon_box"
+                android:fontFamily="@font/poppins_bold"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="3dp"
+                android:text="+20"
+                android:textColor="@color/logo_hijau"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Baris 2: ID SKU & Kategori -->
+        <TextView
+            android:id="@+id/tvSkuLaporan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/poppins_medium"
+            android:text="ID SKU: BRG04 • PUPUK"
+            android:textColor="@color/text_gray"
+            android:textSize="11sp" />
+
+        <!-- Baris 3: Tanggal & Jenis -->
+        <TextView
+            android:id="@+id/tvTanggalLaporan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/poppins_regular"
+            android:text="Tanggal: 2026-12-08 • Barang Masuk"
+            android:textColor="@color/text_black"
+            android:textSize="12sp" />
+
+        <!-- Baris 4: Stok Akhir + Status -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvStokAkhirLaporan"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/poppins_semibold"
+                android:text="Stok Akhir: 268 Unit"
+                android:textColor="@color/logo_biru_tua"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvStatusLaporan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_icon_box"
+                android:fontFamily="@font/poppins_semibold"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="3dp"
+                android:text="TERSEDIA"
+                android:textColor="@color/logo_hijau"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Baris 5: Keterangan -->
+        <TextView
+            android:id="@+id/tvKeteranganLaporan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/poppins_regular"
+            android:text="Keterangan: -"
+            android:textColor="@color/text_gray"
+            android:textSize="11sp" />
+
+    </LinearLayout>
+
+    <!-- Garis pemisah antar baris -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/abu_muda" />
+</LinearLayout>
