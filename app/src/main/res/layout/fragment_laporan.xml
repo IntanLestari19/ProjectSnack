@@ -23,21 +23,12 @@
             android:paddingTop="8dp"
             android:paddingBottom="28dp">
 
-            <!-- Breadcrumb -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_medium"
-                android:text="@string/lp_breadcrumb"
-                android:textColor="@color/primary_blue"
-                android:textSize="11sp" />
-
             <!-- Header Title & Tombol Download Laporan (PDF) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="10dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -69,11 +60,11 @@
                     app:cornerRadius="12dp" />
             </LinearLayout>
 
-            <!-- Card Pencarian & Filter Jenis -->
+            <!-- Card Pencarian & Filter -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
+                android:layout_marginBottom="12dp"
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
@@ -84,114 +75,132 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="14dp">
+                    android:padding="10dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_semibold"
-                        android:text="CARI &amp; FILTER LAPORAN (IKUT TER-DOWNLOAD)"
-                        android:textColor="@color/logo_biru_tua"
-                        android:textSize="11sp" />
-
-                    <!-- Kolom pencarian nama barang / ID SKU -->
+                    <!-- Kolom pencarian -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilCariLaporan"
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:hint="@string/lp_search_hint"
                         app:boxCornerRadiusBottomEnd="12dp"
                         app:boxCornerRadiusBottomStart="12dp"
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusTopStart="12dp"
                         app:boxStrokeColor="@color/primary_blue"
                         app:endIconMode="clear_text"
-                        app:hintTextColor="@color/primary_blue"
+                        app:hintEnabled="false"
                         app:startIconDrawable="@drawable/ic_search"
                         app:startIconTint="@color/primary_blue">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etCariLaporan"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="40dp"
                             android:fontFamily="@font/poppins_regular"
+                            android:hint="@string/lp_search_hint"
                             android:inputType="text"
+                            android:paddingTop="0dp"
+                            android:paddingBottom="0dp"
                             android:textSize="13sp" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Filter jenis transaksi (Chip - Pertemuan 10) -->
-                    <com.google.android.material.chip.ChipGroup
-                        android:id="@+id/chipGroupJenis"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        app:selectionRequired="true"
-                        app:singleSelection="true">
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/chipSemua"
-                            style="@style/Widget.Material3.Chip.Filter"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:checked="true"
-                            android:fontFamily="@font/poppins_medium"
-                            android:text="Semua" />
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/chipMasuk"
-                            style="@style/Widget.Material3.Chip.Filter"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_medium"
-                            android:text="Barang Masuk" />
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/chipKeluar"
-                            style="@style/Widget.Material3.Chip.Filter"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_medium"
-                            android:text="Barang Keluar" />
-                    </com.google.android.material.chip.ChipGroup>
-
-                    <!-- Filter rentang tanggal -->
-                    <LinearLayout
+                    <!-- Filter jenis & tanggal -->
+                    <HorizontalScrollView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:layout_marginTop="8dp"
+                        android:scrollbars="none">
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnFilterTanggal"
-                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                            android:layout_width="0dp"
-                            android:layout_height="44dp"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/poppins_medium"
-                            android:text="Tanggal: Semua"
-                            android:textAllCaps="false"
-                            android:textColor="@color/primary_blue"
-                            android:textSize="12sp"
-                            app:cornerRadius="12dp"
-                            app:strokeColor="@color/primary_blue"
-                            app:strokeWidth="1dp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnResetTanggal"
-                            style="@style/Widget.MaterialComponents.Button.TextButton"
+                        <LinearLayout
                             android:layout_width="wrap_content"
-                            android:layout_height="44dp"
-                            android:layout_marginStart="4dp"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:text="Reset"
-                            android:textAllCaps="false"
-                            android:textColor="@color/logo_oranye"
-                            android:textSize="12sp"
-                            android:visibility="gone" />
-                    </LinearLayout>
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.chip.ChipGroup
+                                android:id="@+id/chipGroupJenis"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:chipSpacingHorizontal="6dp"
+                                app:selectionRequired="true"
+                                app:singleLine="true"
+                                app:singleSelection="true">
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipSemua"
+                                style="@style/Widget.Material3.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:checked="true"
+                                android:fontFamily="@font/poppins_medium"
+                                android:text="Semua"
+                                android:textSize="11sp"
+                                app:checkedIconVisible="false"
+                                app:chipMinHeight="30dp"
+                                app:ensureMinTouchTargetSize="false" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipMasuk"
+                                style="@style/Widget.Material3.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_medium"
+                                android:text="Masuk"
+                                android:textSize="11sp"
+                                app:checkedIconVisible="false"
+                                app:chipMinHeight="30dp"
+                                app:ensureMinTouchTargetSize="false" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipKeluar"
+                                style="@style/Widget.Material3.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_medium"
+                                android:text="Keluar"
+                                android:textSize="11sp"
+                                app:checkedIconVisible="false"
+                                app:chipMinHeight="30dp"
+                                app:ensureMinTouchTargetSize="false" />
+
+                            </com.google.android.material.chip.ChipGroup>
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnFilterTanggal"
+                                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:layout_marginStart="8dp"
+                                android:fontFamily="@font/poppins_medium"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:minWidth="0dp"
+                                android:paddingHorizontal="10dp"
+                                android:text="📅 Semua"
+                                android:textAllCaps="false"
+                                android:textColor="@color/primary_blue"
+                                android:textSize="11sp"
+                                app:cornerRadius="10dp"
+                                app:strokeColor="@color/primary_blue"
+                                app:strokeWidth="1dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnResetTanggal"
+                                style="@style/Widget.MaterialComponents.Button.TextButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:fontFamily="@font/poppins_semibold"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:minWidth="0dp"
+                                android:paddingHorizontal="8dp"
+                                android:text="✕"
+                                android:textColor="@color/logo_oranye"
+                                android:textSize="13sp"
+                                android:visibility="gone" />
+                        </LinearLayout>
+                    </HorizontalScrollView>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

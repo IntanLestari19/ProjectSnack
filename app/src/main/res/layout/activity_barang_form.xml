@@ -272,8 +272,7 @@
                             android:textSize="14sp" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Foto Barang (opsional): dipilih dari galeri, di-upload ke Supabase Storage,
-                         lalu ditampilkan dengan Glide -->
+                    <!-- Foto Barang -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -320,36 +319,50 @@
                         android:orientation="horizontal">
 
                         <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAmbilFoto"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="@color/primary_blue"
+                            android:fontFamily="@font/poppins_semibold"
+                            android:text="Ambil Foto"
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            app:cornerRadius="12dp" />
+
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnPilihFoto"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                             android:layout_width="0dp"
                             android:layout_height="46dp"
+                            android:layout_marginStart="8dp"
                             android:layout_weight="1"
                             android:fontFamily="@font/poppins_semibold"
-                            android:text="Pilih Foto"
+                            android:text="Pilih dari Galeri"
                             android:textAllCaps="false"
                             android:textColor="@color/primary_blue"
                             android:textSize="12sp"
                             app:cornerRadius="12dp"
                             app:strokeColor="@color/primary_blue"
                             app:strokeWidth="1dp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnHapusFoto"
-                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="46dp"
-                            android:layout_marginStart="8dp"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:text="Hapus Foto"
-                            android:textAllCaps="false"
-                            android:textColor="@color/logo_oranye"
-                            android:textSize="12sp"
-                            android:visibility="gone"
-                            app:cornerRadius="12dp"
-                            app:strokeColor="@color/logo_oranye"
-                            app:strokeWidth="1dp" />
                     </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnHapusFoto"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:text="Hapus Foto"
+                        android:textAllCaps="false"
+                        android:textColor="@color/logo_oranye"
+                        android:textSize="12sp"
+                        android:visibility="gone"
+                        app:cornerRadius="12dp"
+                        app:strokeColor="@color/logo_oranye"
+                        app:strokeWidth="1dp" />
 
                     <!-- Tombol Simpan -->
                     <com.google.android.material.button.MaterialButton

@@ -188,8 +188,8 @@ class KelolaBarangFragment : Fragment() {
     }
 
     private fun setupStatistikDanBadge() {
-        binding.tvTotalJenisBarang.text = "${daftarBarang.size} Items"
-        binding.tvTotalJumlahStok.text = "${daftarBarang.sumOf { it.stok }} Unit"
+        binding.tvRingkasanStok.text =
+            "${daftarBarang.size} jenis barang • ${daftarBarang.sumOf { it.stok }} unit"
 
         val countSemua = daftarBarang.size
         val countPupuk = daftarBarang.count { it.kategori.equals("PUPUK", ignoreCase = true) }

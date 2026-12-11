@@ -1,7 +1,14 @@
 package com.example.ilw_pocky.kelola_barang
 
+import android.Manifest
+import android.app.Activity
+import android.content.ContentValues
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.MediaStore
 import android.view.MenuItem
 import android.view.View
 import android.widget.ImageView
@@ -9,6 +16,7 @@ import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.example.ilw_pocky.R
@@ -54,6 +62,33 @@ class BarangFormActivity : AppCompatActivity() {
             }
         }
 
+    // Kode kamera
+    private var currentPhotoUri: Uri? = null
+
+    private val cameraLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                currentPhotoUri?.let { uri ->
+                    fotoBaruUri = uri
+                    hapusFoto = false
+                    tampilkanPreviewFoto()
+                    sendBroadcast(Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE, uri))
+                }
+            } else {
+                // batal foto, hapus file kosong
+                currentPhotoUri?.let { contentResolver.delete(it, null, null) }
+            }
+        }
+
+    private val permissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
+            if (isGranted) {
+                openCamera()
+            } else {
+                Toast.makeText(this, "Izin kamera diperlukan", Toast.LENGTH_SHORT).show()
+            }
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityBarangFormBinding.inflate(layoutInflater)
@@ -77,7 +112,16 @@ class BarangFormActivity : AppCompatActivity() {
             tampilkanSkuOtomatis()
         }
 
-        // Tombol Pilih Foto -> buka galeri (hanya gambar)
+        // Tombol kamera
+        binding.btnAmbilFoto.setOnClickListener {
+            if (hasCameraPermission()) {
+                openCamera()
+            } else {
+                permissionLauncher.launch(Manifest.permission.CAMERA)
+            }
+        }
+
+        // Tombol galeri
         binding.btnPilihFoto.setOnClickListener {
             pilihFotoLauncher.launch(
                 PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
@@ -162,7 +206,7 @@ class BarangFormActivity : AppCompatActivity() {
         val adaFoto = fotoBaruUri != null || (!hapusFoto && !imageUrlLama.isNullOrBlank())
 
         when {
-            // 1. Ada foto baru dari galeri
+            // 1. Ada foto baru
             fotoBaruUri != null -> {
                 aturTampilanFoto(img, adaFoto = true)
                 Glide.with(this)
@@ -170,7 +214,7 @@ class BarangFormActivity : AppCompatActivity() {
                     .placeholder(ikonKategori)
                     .error(ikonKategori)
                     .into(img)
-                binding.tvInfoFoto.text = "Foto baru dipilih, akan di-upload saat Simpan"
+                binding.tvInfoFoto.text = "Foto baru siap, akan di-upload saat Simpan"
             }
 
             // 2. Barang sudah punya foto tersimpan (mode Edit)
@@ -193,7 +237,7 @@ class BarangFormActivity : AppCompatActivity() {
             }
         }
 
-        binding.btnPilihFoto.text = if (adaFoto) "Ganti Foto" else "Pilih Foto"
+        binding.btnAmbilFoto.text = if (adaFoto) "Foto Ulang" else "Ambil Foto"
         binding.btnHapusFoto.visibility = if (adaFoto) View.VISIBLE else View.GONE
     }
 
@@ -421,5 +465,34 @@ class BarangFormActivity : AppCompatActivity() {
     }
 
     // Error khusus saat upload foto gagal
+    // Fungsi kamera
+    private fun hasCameraPermission(): Boolean {
+        return ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.CAMERA
+        ) == PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun openCamera() {
+        val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+        currentPhotoUri = createGalleryPhotoUri()
+        intent.putExtra(MediaStore.EXTRA_OUTPUT, currentPhotoUri)
+        cameraLauncher.launch(intent)
+    }
+
+    private fun createGalleryPhotoUri(): Uri {
+        val folderName = "Palmventory"
+        val values = ContentValues().apply {
+            put(MediaStore.Images.Media.DISPLAY_NAME, "IMG_${System.currentTimeMillis()}.jpg")
+            put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+            // Android 10 ke atas
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/${folderName}")
+            }
+        }
+        return contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+            ?: throw RuntimeException("Gagal membuat URI MediaStore")
+    }
+
     private class UploadFotoException(pesan: String) : Exception(pesan)
 }

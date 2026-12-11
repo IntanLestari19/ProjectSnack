@@ -98,7 +98,7 @@ class LaporanFragment : Fragment() {
         binding.btnResetTanggal.setOnClickListener {
             tanggalMulai = null
             tanggalSelesai = null
-            binding.btnFilterTanggal.text = "Tanggal: Semua"
+            binding.btnFilterTanggal.text = "📅 Semua"
             binding.btnResetTanggal.visibility = View.GONE
             tampilkanData()
         }
@@ -164,6 +164,8 @@ class LaporanFragment : Fragment() {
     private fun pilihRentangTanggal() {
         val picker = MaterialDatePicker.Builder.dateRangePicker()
             .setTitleText("Pilih Rentang Tanggal Laporan")
+            // pop-up
+            .setTheme(com.google.android.material.R.style.ThemeOverlay_Material3_MaterialCalendar)
             .build()
 
         picker.addOnPositiveButtonClickListener { pilihan ->
@@ -175,7 +177,11 @@ class LaporanFragment : Fragment() {
             if (mulai != null && selesai != null) {
                 tanggalMulai = formatDb.format(Date(mulai))
                 tanggalSelesai = formatDb.format(Date(selesai))
-                binding.btnFilterTanggal.text = "Tanggal: $tanggalMulai s/d $tanggalSelesai"
+                val formatTampil = SimpleDateFormat("d MMM", Locale("id", "ID")).apply {
+                    timeZone = TimeZone.getTimeZone("UTC")
+                }
+                binding.btnFilterTanggal.text =
+                    "📅 ${formatTampil.format(Date(mulai))} – ${formatTampil.format(Date(selesai))}"
                 binding.btnResetTanggal.visibility = View.VISIBLE
                 tampilkanData()
             }
