@@ -47,6 +47,26 @@
                     android:textColor="@color/logo_biru_tua"
                     android:textSize="19sp" />
 
+                <!-- Tombol QR -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnQrLaporan"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="QR laporan"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:padding="0dp"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ikon_qr"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconTint="@color/logo_biru_tua"
+                    app:strokeColor="@color/logo_biru_tua"
+                    app:strokeWidth="1dp" />
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPrintLaporan"
                     android:layout_width="wrap_content"
@@ -56,8 +76,11 @@
                     android:text="@string/lp_btn_print"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
-                    android:textSize="11sp"
-                    app:cornerRadius="12dp" />
+                    android:textSize="12sp"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ikon_unduh"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/white" />
             </LinearLayout>
 
             <!-- Card Pencarian & Filter -->

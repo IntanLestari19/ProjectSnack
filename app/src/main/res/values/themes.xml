@@ -1,8 +1,20 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.ILWpocky" parent="Theme.Material3.Light.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Warna tema Palmventory -->
+        <item name="colorPrimary">@color/logo_biru_tua</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/biru_muda</item>
+        <item name="colorOnPrimaryContainer">@color/logo_biru_tua</item>
+        <item name="colorSecondary">@color/primary_blue</item>
+        <item name="colorSecondaryContainer">@color/biru_chip</item>
+        <item name="colorOnSecondaryContainer">@color/logo_biru_tua</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorSurfaceContainerLowest">@color/white</item>
+        <item name="colorSurfaceContainerLow">@color/permukaan_terang</item>
+        <item name="colorSurfaceContainer">@color/permukaan_sedang</item>
+        <item name="colorSurfaceContainerHigh">@color/white</item>
+        <item name="colorSurfaceContainerHighest">@color/permukaan_gelap</item>
     </style>
 
     <style name="Theme.ILWpocky" parent="Base.Theme.ILWpocky" />

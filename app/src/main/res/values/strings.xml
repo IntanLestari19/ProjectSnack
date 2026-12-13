@@ -38,7 +38,6 @@
     <string name="role1_info">👤 Pemilik Kebun: memantau stok dan menyetujui pengajuan</string>
     <string name="role2_info">👷 Karyawan Kebun: mencatat dan mengajukan kebutuhan barang</string>
     <string name="role3_info">🏭 Supplier: menerima pesanan dan memperbarui pengiriman</string>
-    <string name="btn_start">Mulai Sekarang</string>
     <string name="btn_web">Lihat Alat Panen (Web)</string>
 
     <string name="regis_heading">Buat Akun Baru</string>
@@ -46,11 +45,6 @@
     <string name="hint_name">Username</string>
     <string name="hint_email">Email</string>
     <string name="hint_password">Kata sandi</string>
-    <string name="hint_confirm">Ulangi kata sandi</string>
-    <string name="label_role">Daftar sebagai</string>
-    <string name="role_pemilik">Pemilik Kebun</string>
-    <string name="role_karyawan">Karyawan Kebun</string>
-    <string name="role_supplier">Supplier</string>
     <string name="btn_regis">Daftar</string>
     <string name="have_account">Sudah punya akun? </string>
     <string name="to_login">Masuk</string>
@@ -62,11 +56,8 @@
     <string name="no_account">Belum punya akun? </string>
     <string name="to_regis">Daftar</string>
 
-    <string name="title_beranda">Beranda</string>
     <string name="title_profil">Profil Developer</string>
     <string name="splash_version">Sistem Palmventory</string>
-    <string name="welcome_label">Selamat datang,</string>
-    <string name="home_sub">Pantau stok kebunmu hari ini</string>
     <string name="btn_profil">Profil Developer</string>
     <string name="btn_logout">Logout</string>
 
@@ -84,7 +75,6 @@
     <string name="dev_hobi">📺 Nonton\n✈️ Traveling</string>
     <string name="dev_kekuatan_heading">Kekuatan Terbesar</string>
     <string name="dev_kekuatan">Memiliki kedisiplinan yang bagus dan selalu berusaha menyelesaikan setiap tugas dengan tepat waktu. Selain itu, saya terbiasa rapi dan teliti..</string>
-    <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <string name="menu_home">Home</string>
     <string name="menu_kelola">Kelola Barang</string>
@@ -92,119 +82,31 @@
 
     <!-- String Kelola Barang -->
     <string name="kb_heading">Stok Barang</string>
-    <string name="kb_breadcrumb">PALMVENTORY › STOK BARANG</string>
     <string name="kb_btn_tambah">+ TAMBAH BARANG</string>
 
-    <string name="kb_stat_total_sku_title">TOTAL JENIS BARANG</string>
-    <string name="kb_stat_total_sku_val">4 Barang</string>
-    <string name="kb_stat_total_stok_title">TOTAL JUMLAH STOK</string>
-    <string name="kb_stat_total_stok_val">2388 Unit</string>
-
-    <string name="kb_table_title">DAFTAR STOK BARANG KEBUN</string>
-
-    <string name="sp_heading">Status Pengiriman</string>
-    <string name="kb_1">Pupuk NPK</string>
-    <string name="kb_1_d">Stok: 268 • Gudang A</string>
-    <string name="kb_2">Egrek Panen</string>
-    <string name="kb_2_d">Stok: 12 • Gudang B</string>
-    <string name="kb_3">Bibit Sawit</string>
-    <string name="kb_3_d">Stok: 500 • Pembibitan</string>
-
-    <string name="kb_item1_nama">Pupuk NPK</string>
+<string name="kb_item1_nama">Pupuk NPK</string>
     <string name="kb_item1_sku">Kode: BRG04</string>
     <string name="kb_item1_kat">Kategori: PUPUK</string>
     <string name="kb_item1_stok">Jumlah Stok: 268 Unit</string>
-    <string name="kb_item1_lokasi">Lokasi: Gudang A (Lemari Kunci Depan)</string>
-    <string name="kb_item1_ket">Keterangan: -</string>
 
     <string name="kb_item2_nama">Palu</string>
     <string name="kb_item2_sku">Kode: BRG05</string>
     <string name="kb_item2_kat">Kategori: ALAT KERJA</string>
     <string name="kb_item2_stok">Jumlah Stok: 73 Unit</string>
-    <string name="kb_item2_lokasi">Lokasi: Gudang C (Rak Besi Heavy-Duty)</string>
-    <string name="kb_item2_ket">Keterangan: -</string>
 
-    <string name="kb_item3_nama">Cangkul</string>
-    <string name="kb_item3_sku">Kode: BRG03</string>
-    <string name="kb_item3_kat">Kategori: ALAT KERJA</string>
-    <string name="kb_item3_stok">Jumlah Stok: 51 Unit</string>
-    <string name="kb_item3_lokasi">Lokasi: Gudang A (Lemari Kunci Depan)</string>
-    <string name="kb_item3_ket">Keterangan: Disimpan untuk cadangan</string>
-
-    <string name="kb_item4_nama">Pupuk</string>
-    <string name="kb_item4_sku">Kode: BRG02</string>
-    <string name="kb_item4_kat">Kategori: PUPUK</string>
-    <string name="kb_item4_stok">Jumlah Stok: 32 Unit</string>
-    <string name="kb_item4_lokasi">Lokasi: Gudang A (Lemari Kunci Depan)</string>
-    <string name="kb_item4_ket">Keterangan: Barangnya berat, hati-hati</string>
-
-    <string name="kb_action_edit">EDIT</string>
+<string name="kb_action_edit">EDIT</string>
     <string name="kb_action_hapus">HAPUS</string>
 
     <string name="menu_pengguna">Pengguna</string>
 
-    <string name="title_pengguna">Manajemen Pengguna</string>
     <string name="mp_heading">Daftar Pengguna</string>
-    <string name="mp_1">Budi Santoso</string>
-    <string name="mp_1_d">Pemilik • Aktif</string>
-    <string name="mp_2">Siti Rahma</string>
-    <string name="mp_2_d">Karyawan • Aktif</string>
-    <string name="mp_3">Andi Pratama</string>
-    <string name="mp_3_d">Supplier • Nonaktif</string>
 
     <!-- Teks Laporan Harian -->
-    <string name="lp_breadcrumb">PALMVENTORY › LAPORAN HARIAN</string>
     <string name="lp_heading">Laporan Harian</string>
-    <string name="lp_btn_print">DOWNLOAD LAPORAN</string>
-    <string name="lp_date_filter">9 JULI 2026</string>
-    <string name="lp_filter_hint">FILTER: NAMA BARANG</string>
+    <string name="lp_btn_print">PDF</string>
     <string name="lp_search_hint">Cari berdasarkan nama barang...</string>
-    <string name="lp_table_title">INVENTORI BARANG (LIVE DATA)</string>
-
-    <!-- Header Tabel -->
-    <string name="lp_col_sku">ID SKU</string>
-    <string name="lp_col_nama">NAMA BARANG</string>
-    <string name="lp_col_kat">KATEGORI</string>
-    <string name="lp_col_tgl">TANGGAL AKSI</string>
-    <string name="lp_col_aksi">AKSI BARANG</string>
-    <string name="lp_col_stok">STOK AKHIR</string>
-    <string name="lp_col_status">STATUS</string>
-
-    <!-- Data Baris 1 -->
-    <string name="lp_r1_sku">BRG05</string>
-    <string name="lp_r1_nama">Palu</string>
-    <string name="lp_r1_kat">ALAT KERJA</string>
-    <string name="lp_r1_tgl">2026-07-07</string>
-    <string name="lp_r1_aksi">+9</string>
-    <string name="lp_r1_stok">9</string>
-    <string name="lp_r1_status">MENIPIS</string>
-
-    <!-- Data Baris 2 -->
-    <string name="lp_r2_sku">BRG03</string>
-    <string name="lp_r2_nama">Cangkul</string>
-    <string name="lp_r2_kat">PUPUK</string>
-    <string name="lp_r2_tgl">2026-07-06</string>
-    <string name="lp_r2_aksi">+11</string>
-    <string name="lp_r2_stok">51</string>
-    <string name="lp_r2_status">TERSEDIA</string>
-
-    <!-- Data Baris 3 -->
-    <string name="lp_r3_sku">BRG03</string>
-    <string name="lp_r3_nama">Cangkul</string>
-    <string name="lp_r3_kat">PUPUK</string>
-    <string name="lp_r3_tgl">2026-07-06</string>
-    <string name="lp_r3_aksi">+40</string>
-    <string name="lp_r3_stok">40</string>
-    <string name="lp_r3_status">TERSEDIA</string>
 
     <!-- Data Baris 4 -->
-    <string name="lp_r4_sku">BRG05</string>
-    <string name="lp_r4_nama">Palu</string>
-    <string name="lp_r4_kat">ALAT KERJA</string>
-    <string name="lp_r4_tgl">2026-07-06</string>
-    <string name="lp_r4_aksi">+30</string>
-    <string name="lp_r4_stok">2037</string>
-    <string name="lp_r4_status">TERSEDIA</string>
 
     <string name="chart_heading">Stok Barang (Kelola Barang)</string>
     <string name="chart_label">Jumlah Stok</string>
@@ -236,7 +138,6 @@
     <!-- Tambahan String Kelola Barang, Laporan & Manajemen Pengguna -->
     <string name="kb_search_hint">Cari nama barang, SKU, atau lokasi…</string>
     <string name="mp_subjudul">Daftar akun pengguna dan hak akses operasional kebun</string>
-    <string name="lp_badge_status">Rekap Stok</string>
 
     <!-- String Login, Regis & Input Gmail -->
     <string name="btn_register_gmail">Register With Gmail</string>
@@ -246,6 +147,5 @@
     <string name="btn_lanjut_regis">Lanjutkan Registrasi</string>
     <string name="hint_fullname">Nama Lengkap</string>
     <string name="hint_username">Username</string>
-
 
 </resources>

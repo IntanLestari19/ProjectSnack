@@ -21,7 +21,7 @@
         style="@style/Widget.MaterialComponents.BottomNavigationView.Colored"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/primary_blue"
+        android:background="@drawable/bg_navigasi_bawah"
         app:layout_constraintBottom_toBottomOf="parent"
         app:itemRippleColor="@color/white"
         app:menu="@menu/bottom_nav_menu" />

@@ -2,6 +2,8 @@ package com.example.ilw_pocky.Laporan
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -17,22 +19,26 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.ilw_pocky.R
 import com.example.ilw_pocky.data.api.SupabaseApiClient
 import com.example.ilw_pocky.data.model.LaporanModel
+import com.example.ilw_pocky.databinding.DialogQrLaporanBinding
 import com.example.ilw_pocky.databinding.FragmentLaporanBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.snackbar.Snackbar
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.EncodeHintType
+import com.google.zxing.qrcode.QRCodeWriter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import okhttp3.MediaType
+import okhttp3.RequestBody
+import okio.BufferedSink
+import java.io.ByteArrayOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
-/*
- * Halaman Laporan (sesuai versi web: hanya untuk dilihat, difilter, dan di-download)
- * Data laporan terisi OTOMATIS dari perubahan stok di Kelola Barang,
- * sehingga tidak ada tombol tambah / edit / hapus di halaman ini.
- */
 class LaporanFragment : Fragment() {
 
     private var _binding: FragmentLaporanBinding? = null
@@ -105,6 +111,7 @@ class LaporanFragment : Fragment() {
 
         // Download laporan (PDF) sesuai filter yang sedang aktif
         binding.btnPrintLaporan.setOnClickListener { downloadLaporan() }
+        binding.btnQrLaporan.setOnClickListener { buatQrLaporan() }
     }
 
     // Data dimuat ulang setiap halaman tampil
@@ -227,6 +234,101 @@ class LaporanFragment : Fragment() {
                 Toast.makeText(ctx, "Gagal membuat file PDF", Toast.LENGTH_SHORT).show()
             }
         }
+    }
+
+    // Kode QR: buat PDF -> upload -> link jadi QR
+    private fun buatQrLaporan() {
+        if (dataTampil.isEmpty()) {
+            Toast.makeText(requireContext(), "Tidak ada data laporan", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val ctx = requireContext()
+        val dataPdf = dataTampil
+        val infoFilter = buatInfoFilter()
+        val waktu = SimpleDateFormat("dd-MM-yyyy HH:mm", Locale.US).format(Date())
+        val jenis = when (filterJenis) {
+            "MASUK" -> "Barang_Masuk"
+            "KELUAR" -> "Barang_Keluar"
+            else -> "Semua_Barang"
+        }
+        val namaFile = "laporan/Laporan_${jenis}_${System.currentTimeMillis()}.pdf"
+
+        binding.btnQrLaporan.isEnabled = false
+        Snackbar.make(binding.root, "Menyiapkan QR laporan...", Snackbar.LENGTH_SHORT).show()
+
+        lifecycleScope.launch {
+            try {
+                val isiPdf = withContext(Dispatchers.IO) {
+                    ByteArrayOutputStream().use { output ->
+                        LaporanPdfGenerator.buatPdf(ctx, output, dataPdf, infoFilter, waktu)
+                        output.toByteArray()
+                    }
+                }
+                val bodyPdf = object : RequestBody() {
+                    override fun contentType(): MediaType? = null
+                    override fun contentLength(): Long = isiPdf.size.toLong()
+                    override fun writeTo(sink: BufferedSink) {
+                        sink.write(isiPdf)
+                    }
+                }
+
+                // Memanggil SERVICE uploadFoto (dipakai untuk file PDF)
+                val response = SupabaseApiClient.apiService.uploadFoto(
+                    url = SupabaseApiClient.urlUploadFoto(namaFile),
+                    contentType = "application/pdf",
+                    foto = bodyPdf
+                )
+                if (!response.isSuccessful) {
+                    Toast.makeText(ctx, "Gagal upload laporan (kode ${response.code()})", Toast.LENGTH_LONG).show()
+                    return@launch
+                }
+
+                val link = SupabaseApiClient.urlPublikFoto(namaFile)
+                val qr = withContext(Dispatchers.Default) { createQR(link) }
+                tampilkanQr(qr, link)
+            } catch (e: Exception) {
+                Toast.makeText(ctx, "Gagal membuat QR, periksa koneksi internet", Toast.LENGTH_SHORT).show()
+            } finally {
+                _binding?.btnQrLaporan?.isEnabled = true
+            }
+        }
+    }
+
+    private fun createQR(text: String): Bitmap {
+        val writer = QRCodeWriter()
+        val matrix = writer.encode(
+            text,
+            BarcodeFormat.QR_CODE,
+            500,
+            500,
+            mapOf(EncodeHintType.CHARACTER_SET to "UTF-8")
+        )
+        return Bitmap.createBitmap(500, 500, Bitmap.Config.RGB_565).apply {
+            for (x in 0 until 500) {
+                for (y in 0 until 500) {
+                    setPixel(x, y, if (matrix.get(x, y)) Color.BLACK else Color.WHITE)
+                }
+            }
+        }
+    }
+
+    private fun tampilkanQr(qr: Bitmap, link: String) {
+        if (_binding == null) return
+        val dialogBinding = DialogQrLaporanBinding.inflate(layoutInflater)
+        dialogBinding.ivQrLaporan.setImageBitmap(qr)
+
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle("QR Laporan")
+            .setView(dialogBinding.root)
+            .setPositiveButton("Tutup", null)
+            .setNeutralButton("Bagikan Link") { _, _ ->
+                val share = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, "Laporan Palmventory: $link")
+                }
+                startActivity(Intent.createChooser(share, "Bagikan link laporan"))
+            }
+            .show()
     }
 
     // Keterangan filter yang ikut dicetak di PDF

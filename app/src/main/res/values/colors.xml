@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Warna Dasar-->
-    <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
     <!-- Warna Lama -->
@@ -29,7 +28,6 @@
     <color name="text_gray">#64748B</color>
     <color name="logo_biru_tua">#00659E</color>
     <color name="logo_hijau">#2E9E4F</color>
-    <color name="logo_krem">#F3E3C3</color>
     <color name="logo_oranye">#F28C28</color>
 
     <!-- WARNA SLIDE INFO  -->
@@ -47,7 +45,13 @@
     <color name="badge_slide3">#D8EEFA</color>
 
     <!-- WARNA DASHBOARD & MOTIF HALAMAN -->
-    <color name="bg_dashboard">#F4FBFE</color>
-    <color name="hero_motif_circle">#24FFFFFF</color>
     <color name="motif_bg_halaman">#D6F0FA</color>
+
+    <!-- WARNA TEMA & NAVIGASI BAWAH -->
+    <color name="biru_chip">#D6EEFA</color>
+    <color name="permukaan_terang">#F5FAFD</color>
+    <color name="permukaan_sedang">#EFF6FB</color>
+    <color name="permukaan_gelap">#E3EEF6</color>
+    <color name="nav_gradasi_awal">#009BAE</color>
+    <color name="nav_gradasi_akhir">#0079C2</color>
 </resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <ImageView
+        android:id="@+id/ivQrLaporan"
+        android:layout_width="230dp"
+        android:layout_height="230dp"
+        android:background="@color/biru_muda"
+        android:contentDescription="QR link laporan"
+        android:scaleType="fitCenter" />
+
+    <TextView
+        android:id="@+id/tvInfoQr"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center"
+        android:text="Scan untuk membuka laporan PDF"
+        android:textColor="@color/text_gray"
+        android:textSize="12sp" />
+</LinearLayout>
