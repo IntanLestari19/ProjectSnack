@@ -32,9 +32,9 @@ class LaporanAdapter(
         val isMasuk = item.barang_masuk > 0
 
         with(holder.binding) {
-            // Nama & kategori diambil dari relasi tabel barang
-            tvNamaLaporan.text = item.barang?.nama_barang ?: item.id_sku
-            tvSkuLaporan.text = "ID SKU: ${item.id_sku} • ${item.barang?.kategori ?: "-"}"
+            // Nama & kategori tersimpan di tabel laporan
+            tvNamaLaporan.text = item.nama_barang ?: "-"
+            tvSkuLaporan.text = "ID SKU: ${item.id_sku ?: "-"} • ${item.kategori ?: "-"}"
 
             // Aksi barang: +jumlah (masuk, hijau) atau -jumlah (keluar, oranye)
             if (isMasuk) {

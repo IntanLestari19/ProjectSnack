@@ -9,6 +9,10 @@
         android:icon="@drawable/ic_inventory"
         android:title="@string/menu_kelola" />
     <item
+        android:id="@+id/pengajuan_barang"
+        android:icon="@drawable/ic_pesanan"
+        android:title="@string/menu_pengajuan" />
+    <item
         android:id="@+id/laporan"
         android:icon="@drawable/ic_report"
         android:title="@string/menu_laporan" />

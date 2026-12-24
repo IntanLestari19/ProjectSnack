@@ -9,31 +9,31 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.example.ilw_pocky.Home.info.InfoPalmventoryActivity
 import com.example.ilw_pocky.R
+import com.example.ilw_pocky.akun_saya.AkunSayaActivity
+import com.example.ilw_pocky.data.api.SupabaseApiClient
+import com.example.ilw_pocky.data.model.BarangModel
 import com.example.ilw_pocky.databinding.FragmentHomeBinding
+import com.example.ilw_pocky.stok_menipis.StokMenipisActivity
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.data.BarData
 import com.github.mikephil.charting.data.BarDataSet
 import com.github.mikephil.charting.data.BarEntry
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
+import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
-
-    // Model data dummy, mengikuti struktur kartu di Kelola Barang
-    private data class BarangDummy(
-        val nama: String,
-        val sku: String,
-        val kategori: String,
-        val stok: Float
-    )
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -56,21 +56,23 @@ class HomeFragment : Fragment() {
         // ethas untuk slide info
         setHasOptionsMenu(true)
 
-        // Chart stok barang (data dummy dari string Kelola Barang)
-        setupBarChart()
-
         // Akses SharedPreferences
         val sharedPref = requireContext().getSharedPreferences("user_pref", MODE_PRIVATE)
-
-        // Tombol ke Profil Developer
-        binding.btnProfil.setOnClickListener {
-            startActivity(Intent(requireContext(), ProfilActivity::class.java))
-        }
 
         // Tombol ke AlatPanenActivity (WebView)
         binding.btnWeb.setOnClickListener {
             startActivity(Intent(requireContext(), AlatPanenActivity::class.java))
         }
+
+        // Kartu Monitoring Stok -> halaman Stok Menipis
+        binding.cardMonitoringStok.setOnClickListener {
+            startActivity(Intent(requireContext(), StokMenipisActivity::class.java))
+        }
+
+        // Kartu menu lain -> pindah ke tab di navigasi bawah
+        binding.cardPengajuanBarang.setOnClickListener { bukaTab(R.id.pengajuan_barang) }
+        binding.cardPengelolaanBarang.setOnClickListener { bukaTab(R.id.kelola_barang) }
+        binding.cardLaporan.setOnClickListener { bukaTab(R.id.laporan) }
 
         // Tombol Logout
         binding.btnLogout.setOnClickListener {
@@ -89,32 +91,32 @@ class HomeFragment : Fragment() {
         }
     }
 
-    private fun parseStok(teks: String): Float {
-        val angka = Regex("\\d[\\d.,]*").find(teks)?.value ?: return 0f
-        return angka.replace(".", "").replace(",", "").toFloatOrNull() ?: 0f
+    // Grafik dimuat ulang setiap Home tampil, jadi ikut berubah setelah stok diedit
+    override fun onResume() {
+        super.onResume()
+        loadGrafikStok()
     }
-    private fun getDataBarangDummy(): List<BarangDummy> = listOf(
-        BarangDummy(
-            nama = getString(R.string.kb_item1_nama),
-            sku = getString(R.string.kb_item1_sku),
-            kategori = getString(R.string.kb_item1_kat),
-            stok = parseStok(getString(R.string.kb_item1_stok))
-        ),
-        BarangDummy(
-            nama = getString(R.string.kb_item2_nama),
-            sku = getString(R.string.kb_item2_sku),
-            kategori = getString(R.string.kb_item2_kat),
-            stok = parseStok(getString(R.string.kb_item2_stok))
-        )
-    )
 
-    private fun setupBarChart() {
-        val dataBarang = getDataBarangDummy()
+    // READ: ambil data barang dari Supabase untuk grafik stok
+    private fun loadGrafikStok() {
+        lifecycleScope.launch {
+            try {
+                // Memanggil SERVICE getBarang (urut dari stok terbanyak)
+                val semuaBarang = SupabaseApiClient.apiService.getBarang("stok.desc")
+                // Ditampilkan 6 barang saja agar nama di sumbu X tidak berdesakan
+                setupBarChart(semuaBarang.take(6))
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Gagal memuat grafik stok", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun setupBarChart(dataBarang: List<BarangModel>) {
 
         // 1. BarEntry (x = index, y = stok)
         val entries = ArrayList<BarEntry>()
         dataBarang.forEachIndexed { index, barang ->
-            entries.add(BarEntry(index.toFloat(), barang.stok))
+            entries.add(BarEntry(index.toFloat(), barang.stok.toFloat()))
         }
 
         // 2. Dataset + styling
@@ -140,7 +142,7 @@ class HomeFragment : Fragment() {
             // Sumbu X: nama barang
             xAxis.apply {
                 position = XAxis.XAxisPosition.BOTTOM
-                valueFormatter = IndexAxisValueFormatter(dataBarang.map { it.nama })
+                valueFormatter = IndexAxisValueFormatter(dataBarang.map { it.nama_barang })
                 granularity = 1f
                 labelCount = dataBarang.size
                 setDrawGridLines(false)
@@ -160,6 +162,12 @@ class HomeFragment : Fragment() {
         }
     }
 
+    // Memilih menu di Bottom Navigation, halaman ikut berganti
+    private fun bukaTab(idMenu: Int) {
+        val navBawah = requireActivity().findViewById<BottomNavigationView>(R.id.bottom_nav_view)
+        navBawah.selectedItemId = idMenu
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
@@ -170,6 +178,14 @@ class HomeFragment : Fragment() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
+            R.id.action_akun -> {
+                startActivity(Intent(requireContext(), AkunSayaActivity::class.java))
+                true
+            }
+            R.id.action_profil -> {
+                startActivity(Intent(requireContext(), ProfilActivity::class.java))
+                true
+            }
             R.id.action_info -> {
                 val intent = Intent(requireContext(), InfoPalmventoryActivity::class.java)
                 startActivity(intent)

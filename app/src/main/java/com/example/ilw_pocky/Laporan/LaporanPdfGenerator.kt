@@ -128,9 +128,9 @@ object LaporanPdfGenerator {
             val isiKolom = listOf(
                 (index + 1).toString(),
                 item.tanggal ?: "-",
-                item.id_sku,
-                item.barang?.nama_barang ?: "-",
-                item.barang?.kategori ?: "-",
+                item.id_sku ?: "-",
+                item.nama_barang ?: "-",
+                item.kategori ?: "-",
                 if (item.barang_masuk > 0) "+${item.barang_masuk}" else "-",
                 if (item.barang_keluar > 0) "-${item.barang_keluar}" else "-",
                 stokAkhir.toString(),

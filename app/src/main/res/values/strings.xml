@@ -2,42 +2,22 @@
     <string name="app_name">ILW-pocky</string>
     <string name="app_sawit">Palmventoy</string>
 
-    <string name="teks_judul">SELAMAT DATANG </string>
-    <string name="judul_bawah">DI POCKY APP </string>
-    <string name="tombol_my_project">My Project</string>
-    <string name="kata_awal">semua senyum dimulai dari pocky </string>
-
-    <string name="judul_detail">Ragam Rasa dan \n Informasi Gizi Pocky</string>
-    <string name="teks_deskripsi">Pocky adalah camilan biskuit stik renyah yang dibalut krim manis lezat. Ujung stiknya sengaja dibuat polos tanpa krim supaya tangan kamu tidak cemong saat makan.
-                                    Pocky punya banyak pilihan rasa enak, seperti Strawberry, Cokelat, Matcha, dan Cookies dan Cream.</string>
-    <string name="teks_judul_gizi">Komposisi &amp; Nilai Gizi</string>
-    <string name="teks_gizi">Energi: sekitar 170–190 kkal. \n Lemak: sekitar 6–8 gram. \n Karbohidrat: sekitar 25–30 gram.
-        \n Gula: sekitar 12–16 gram. \n protein: sekitar 3–4 gram. \n Natrium: sekitar 50–100 mg.</string>
-
     <string name="tagline">Kelola Stok, Dukung Panen</string>
     <string name="title_regis">Daftar Akun</string>
     <string name="title_login">Masuk</string>
     <string name="title_alat_panen">Alat Panen</string>
-    <string name="menu_search">Cari</string>
-    <string name="menu_settings">Pengaturan</string>
 
 <!--home-->
-    <string name="about_heading">Tentang Palmventory</string>
-    <string name="about_text">Palmventory adalah sistem informasi monitoring dan optimasi inventori untuk perkebunan kelapa sawit. Stok pupuk, alat panen, dan perlengkapan kebun tercatat rapi sehingga kekurangan maupun kelebihan barang dapat dicegah.</string>
     <string name="fitur_heading">Fitur Utama</string>
     <string name="status_sistem_aktif">Sistem Aktif</string>
     <string name="f1_title">📦 Monitoring Stok</string>
-    <string name="f1_desc">Pantau jumlah dan kondisi stok barang kebun secara real-time.</string>
+    <string name="f1_desc">Lihat barang yang stoknya menipis dan segera ajukan ke supplier.</string>
     <string name="f2_title">📝 Pengajuan Barang</string>
-    <string name="f2_desc">Karyawan mengajukan kebutuhan, pemilik kebun menyetujui.</string>
+    <string name="f2_desc">Catat pesanan barang ke supplier dan konfirmasi saat barang diterima.</string>
     <string name="f3_title">🛠️ Pengelolaan Barang</string>
-    <string name="f3_desc">Kelola data barang masuk, keluar, dan penggunaan.</string>
-    <string name="f4_title">🚚 Pesanan Supplier</string>
-    <string name="f4_desc">Buat pesanan dan pantau status pengiriman dari supplier.</string>
-    <string name="role_heading">Siapa yang Menggunakan?</string>
-    <string name="role1_info">👤 Pemilik Kebun: memantau stok dan menyetujui pengajuan</string>
-    <string name="role2_info">👷 Karyawan Kebun: mencatat dan mengajukan kebutuhan barang</string>
-    <string name="role3_info">🏭 Supplier: menerima pesanan dan memperbarui pengiriman</string>
+    <string name="f3_desc">Tambah, ubah, dan hapus data barang di gudang.</string>
+    <string name="f4_title">📊 Laporan Stok</string>
+    <string name="f4_desc">Lihat riwayat barang masuk dan keluar, unduh PDF dan QR.</string>
     <string name="btn_web">Lihat Alat Panen (Web)</string>
 
     <string name="regis_heading">Buat Akun Baru</string>
@@ -58,7 +38,6 @@
 
     <string name="title_profil">Profil Developer</string>
     <string name="splash_version">Sistem Palmventory</string>
-    <string name="btn_profil">Profil Developer</string>
     <string name="btn_logout">Logout</string>
 
     <string name="dev_initial">ILW</string>
@@ -79,22 +58,12 @@
     <string name="menu_home">Home</string>
     <string name="menu_kelola">Kelola Barang</string>
     <string name="menu_laporan">Laporan</string>
+    <string name="menu_pengajuan">Pengajuan</string>
 
     <!-- String Kelola Barang -->
     <string name="kb_heading">Stok Barang</string>
     <string name="kb_btn_tambah">+ TAMBAH BARANG</string>
-
-<string name="kb_item1_nama">Pupuk NPK</string>
-    <string name="kb_item1_sku">Kode: BRG04</string>
-    <string name="kb_item1_kat">Kategori: PUPUK</string>
-    <string name="kb_item1_stok">Jumlah Stok: 268 Unit</string>
-
-    <string name="kb_item2_nama">Palu</string>
-    <string name="kb_item2_sku">Kode: BRG05</string>
-    <string name="kb_item2_kat">Kategori: ALAT KERJA</string>
-    <string name="kb_item2_stok">Jumlah Stok: 73 Unit</string>
-
-<string name="kb_action_edit">EDIT</string>
+    <string name="kb_action_edit">EDIT</string>
     <string name="kb_action_hapus">HAPUS</string>
 
     <string name="menu_pengguna">Pengguna</string>

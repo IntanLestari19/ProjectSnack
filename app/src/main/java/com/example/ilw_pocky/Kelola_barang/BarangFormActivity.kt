@@ -323,6 +323,8 @@ class BarangFormActivity : AppCompatActivity() {
                     if (selisih != 0) {
                         laporanTercatat = catatLaporanOtomatis(
                             sku = sku,
+                            namaBarang = nama,
+                            kategori = kategori,
                             masuk = if (selisih > 0) selisih else 0,
                             keluar = if (selisih < 0) -selisih else 0,
                             stokAkhir = stok,
@@ -338,6 +340,8 @@ class BarangFormActivity : AppCompatActivity() {
                     if (stok > 0) {
                         laporanTercatat = catatLaporanOtomatis(
                             sku = sku,
+                            namaBarang = nama,
+                            kategori = kategori,
                             masuk = stok,
                             keluar = 0,
                             stokAkhir = stok,
@@ -379,6 +383,8 @@ class BarangFormActivity : AppCompatActivity() {
     // (Laporan tidak diisi manual, tetapi dari perubahan stok di Kelola Barang)
     private suspend fun catatLaporanOtomatis(
         sku: String,
+        namaBarang: String,
+        kategori: String,
         masuk: Int,
         keluar: Int,
         stokAkhir: Int,
@@ -387,6 +393,8 @@ class BarangFormActivity : AppCompatActivity() {
         return try {
             val laporan = LaporanModel(
                 id_sku = sku,
+                nama_barang = namaBarang,
+                kategori = kategori,
                 barang_masuk = masuk,
                 barang_keluar = keluar,
                 stok_akhir = stokAkhir,

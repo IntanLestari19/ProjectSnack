@@ -51,6 +51,12 @@ class LoginActivity : AppCompatActivity() {
             val intent = Intent(this, RegisActivity::class.java)
             startActivity(intent)
         }
+
+        // Teks Lupa kata sandi -> halaman Lupa Kata Sandi
+        binding.tvForgot.setOnClickListener {
+            val intent = Intent(this, LupaPasswordActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     // Cek username & password ke tabel users di Supabase

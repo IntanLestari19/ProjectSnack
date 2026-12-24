@@ -31,18 +31,6 @@
         </provider>
 
         <activity
-            android:name=".pertemuan_3.MainActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".pertemuan_3.DetailActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".Home.SawitActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".Home.RegisActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -88,6 +76,25 @@
         <!-- Form tambah/edit pengguna (CRUD Manajemen Pengguna) -->
         <activity
             android:name=".manajemen_pengguna.PenggunaFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- Form tambah/edit pengajuan barang ke supplier -->
+        <activity
+            android:name=".pengajuan_barang.PengajuanFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- Halaman Stok Menipis (dari kartu Monitoring Stok di Home) -->
+        <activity
+            android:name=".stok_menipis.StokMenipisActivity"
+            android:exported="false" />
+        <!-- Halaman Akun Saya (dari menu titik tiga di Home) -->
+        <activity
+            android:name=".akun_saya.AkunSayaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- Halaman Lupa Kata Sandi (dari teks di halaman Login) -->
+        <activity
+            android:name=".Home.LupaPasswordActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

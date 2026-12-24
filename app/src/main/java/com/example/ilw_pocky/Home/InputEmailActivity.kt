@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import com.example.ilw_pocky.R
 import com.example.ilw_pocky.databinding.ActivityInputEmailBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -24,8 +23,8 @@ class InputEmailActivity : AppCompatActivity() {
             subtitle = getString(R.string.app_sawit)
             setDisplayHomeAsUpEnabled(true)
             setDisplayShowHomeEnabled(true)
+            setHomeAsUpIndicator(R.drawable.ic_arrow_back)
         }
-        binding.toolbar.navigationIcon?.setTint(ContextCompat.getColor(this, R.color.white))
 
         binding.btnLanjutRegis.setOnClickListener {
             val email = binding.etGmailInput.text.toString().trim()

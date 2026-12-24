@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- showAsAction="never" -> item masuk ke menu titik tiga -->
+    <item
+        android:id="@+id/action_akun"
+        android:icon="@drawable/ic_pengguna"
+        android:title="Akun Saya"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_profil"
+        android:icon="@drawable/ic_pengguna"
+        android:title="Profil Developer"
+        app:showAsAction="never" />
     <item
         android:id="@+id/action_info"
         android:icon="@drawable/ic_info"
         android:title="Info Aplikasi"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
 </menu>

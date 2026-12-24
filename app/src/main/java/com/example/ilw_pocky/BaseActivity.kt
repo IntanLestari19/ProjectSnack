@@ -12,6 +12,7 @@ import com.example.ilw_pocky.Laporan.LaporanFragment
 import com.example.ilw_pocky.manajemen_pengguna.ManajemenPenggunaFragment
 import com.example.ilw_pocky.databinding.ActivityBaseBinding
 import com.example.ilw_pocky.kelola_barang.KelolaBarangFragment
+import com.example.ilw_pocky.pengajuan_barang.PengajuanBarangFragment
 
 class BaseActivity : AppCompatActivity() {
 
@@ -44,6 +45,10 @@ class BaseActivity : AppCompatActivity() {
                 }
                 R.id.kelola_barang -> {
                     replaceFragment(KelolaBarangFragment())
+                    true
+                }
+                R.id.pengajuan_barang -> {
+                    replaceFragment(PengajuanBarangFragment())
                     true
                 }
                 R.id.laporan -> {

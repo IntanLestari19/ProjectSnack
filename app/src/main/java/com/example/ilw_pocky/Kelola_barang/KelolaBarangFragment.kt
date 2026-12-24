@@ -97,8 +97,7 @@ class KelolaBarangFragment : Fragment() {
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Hapus Barang")
             .setMessage(
-                "Yakin ingin menghapus ${barang.nama_barang} (${barang.id_sku})?\n\n" +
-                        "Riwayat laporan barang ini juga akan ikut terhapus."
+                "Yakin ingin menghapus ${barang.nama_barang} (${barang.id_sku})?"
             )
             .setPositiveButton("Ya") { dialog, _ ->
                 hapusBarang(barang)

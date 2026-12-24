@@ -2,6 +2,8 @@ package com.example.ilw_pocky.data.api
 
 import com.example.ilw_pocky.data.model.BarangModel
 import com.example.ilw_pocky.data.model.LaporanModel
+import com.example.ilw_pocky.data.model.PengajuanModel
+import com.example.ilw_pocky.data.model.PengajuanStatusModel
 import com.example.ilw_pocky.data.model.UserModel
 import com.example.ilw_pocky.data.model.UserUpdateModel
 import okhttp3.RequestBody
@@ -189,4 +191,70 @@ interface SupabaseApiService {
     suspend fun tambahLaporan(
         @Body laporan: LaporanModel
     ): List<LaporanModel>
+
+    // SERVICE: getSupplier -> pengguna dengan role supplier
+    @Headers(
+        "apikey: ${SupabaseApiClient.API_KEY}",
+        "Accept-Profile: ${SupabaseApiClient.SCHEMA}"
+    )
+    @GET("users")
+    suspend fun getSupplier(
+        @Query("role") role: String,
+        @Query("order") order: String
+    ): List<UserModel>
+
+    // SERVICE: getPengajuan
+    @Headers(
+        "apikey: ${SupabaseApiClient.API_KEY}",
+        "Accept-Profile: ${SupabaseApiClient.SCHEMA}"
+    )
+    @GET("pesanan_supplier")
+    suspend fun getPengajuan(
+        @Query("order") order: String
+    ): List<PengajuanModel>
+
+    // SERVICE: tambahPengajuan -> POST
+    @Headers(
+        "apikey: ${SupabaseApiClient.API_KEY}",
+        "Content-Profile: ${SupabaseApiClient.SCHEMA}",
+        "Prefer: return=representation"
+    )
+    @POST("pesanan_supplier")
+    suspend fun tambahPengajuan(
+        @Body pengajuan: PengajuanModel
+    ): List<PengajuanModel>
+
+    // SERVICE: updatePengajuan -> PATCH (edit data pengajuan)
+    @Headers(
+        "apikey: ${SupabaseApiClient.API_KEY}",
+        "Content-Profile: ${SupabaseApiClient.SCHEMA}",
+        "Prefer: return=representation"
+    )
+    @PATCH("pesanan_supplier")
+    suspend fun updatePengajuan(
+        @Query("id") id: String,
+        @Body pengajuan: PengajuanModel
+    ): List<PengajuanModel>
+
+    // SERVICE: updateStatusPengajuan -> PATCH (ubah status saja)
+    @Headers(
+        "apikey: ${SupabaseApiClient.API_KEY}",
+        "Content-Profile: ${SupabaseApiClient.SCHEMA}",
+        "Prefer: return=representation"
+    )
+    @PATCH("pesanan_supplier")
+    suspend fun updateStatusPengajuan(
+        @Query("id") id: String,
+        @Body status: PengajuanStatusModel
+    ): List<PengajuanModel>
+
+    // SERVICE: hapusPengajuan -> DELETE
+    @Headers(
+        "apikey: ${SupabaseApiClient.API_KEY}",
+        "Content-Profile: ${SupabaseApiClient.SCHEMA}"
+    )
+    @DELETE("pesanan_supplier")
+    suspend fun hapusPengajuan(
+        @Query("id") id: String
+    ): Response<Unit>
 }

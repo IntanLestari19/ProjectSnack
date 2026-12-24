@@ -120,13 +120,13 @@ class LaporanFragment : Fragment() {
         loadLaporan()
     }
 
-    // READ: ambil semua laporan + nama & kategori barang (relasi id_sku)
+    // READ: ambil semua laporan
     private fun loadLaporan() {
         lifecycleScope.launch {
             try {
                 // Memanggil SERVICE getLaporan
                 val data = SupabaseApiClient.apiService.getLaporan(
-                    select = "*,barang(nama_barang,kategori,stok)",
+                    select = "*",
                     order = "tanggal.desc,id_laporan.desc"
                 )
                 daftarLaporan.clear()
@@ -146,10 +146,11 @@ class LaporanFragment : Fragment() {
 
         val kata = keyword.lowercase()
         dataTampil = daftarLaporan.filter { item ->
-            val namaBarang = item.barang?.nama_barang?.lowercase() ?: ""
+            val namaBarang = item.nama_barang?.lowercase() ?: ""
+            val sku = item.id_sku?.lowercase() ?: ""
             val cocokCari = kata.isEmpty() ||
                     namaBarang.contains(kata) ||
-                    item.id_sku.lowercase().contains(kata)
+                    sku.contains(kata)
             val cocokJenis = when (filterJenis) {
                 "MASUK" -> item.barang_masuk > 0
                 "KELUAR" -> item.barang_keluar > 0

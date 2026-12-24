@@ -27,6 +27,7 @@ class RegisActivity : AppCompatActivity() {
             subtitle = getString(R.string.app_sawit)
             setDisplayHomeAsUpEnabled(true)
             setDisplayShowHomeEnabled(true)
+            setHomeAsUpIndicator(R.drawable.ic_arrow_back)
         }
 
         // 1. Ambil email dari Intent (dikirim dari InputEmailActivity)
